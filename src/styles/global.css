@@ -1,0 +1,107 @@
+/* NanoBlack global design tokens and base styles. */
+
+/* Dark theme is the default visual scheme. */
+:root {
+    color-scheme: dark;
+
+    --color-background: #111111;
+    --color-surface: #1a1a1a;
+    --color-text: #e8e8e8;
+    --color-text-muted: #a0a0a0;
+    --color-border: #333333;
+    --color-accent: #d6d6d6;
+
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+    --content-width: 1100px;
+    --reading-width: 720px;
+
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-5: 3rem;
+    --space-6: 4rem;
+}
+
+/* Light theme can be activated later through a theme control. */
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --color-background: #f7f7f5;
+    --color-surface: #ffffff;
+    --color-text: #202020;
+    --color-text-muted: #666666;
+    --color-border: #ddddda;
+    --color-accent: #333333;
+}
+
+/* Use predictable sizing across all elements. */
+* {
+    box-sizing: border-box;
+}
+
+/* Establish the site's global typography and background. */
+html {
+    min-width: 320px;
+    background: var(--color-background);
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    background: var(--color-background);
+}
+
+/* Keep headings compact and readable. */
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+/* Use the theme accent for links without relying on colour alone. */
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+/* Make keyboard navigation visible. */
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* Prevent media from overflowing its containing element. */
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
