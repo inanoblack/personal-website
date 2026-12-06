@@ -1,0 +1,58 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "NanoBlack",
+  description = "Personal notes on technology, homelab and baking.",
+} = Astro.props;
+
+const documentTitle = title === "NanoBlack" ? title : `${title} | NanoBlack`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <title>{documentTitle}</title>
+
+    <!-- Apply the saved theme before the page is displayed to avoid a flash. -->
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem("nanoblack-theme");
+
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Keep the default dark theme if browser storage is unavailable.
+      }
+    </script>
+  </head>
+
+  <body>
+    <Header>
+      <ThemeToggle slot="controls" />
+    </Header>
+
+    <main id="main-content" class="container">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

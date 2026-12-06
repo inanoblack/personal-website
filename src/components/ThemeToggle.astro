@@ -1,0 +1,53 @@
+---
+---
+
+<button
+  class="theme-toggle"
+  type="button"
+  data-theme-toggle
+  aria-label="Switch to light theme"
+>
+  Light mode
+</button>
+
+<script>
+  // Find the theme control rendered by this component.
+  const themeToggle = document.querySelector<HTMLButtonElement>(
+    "[data-theme-toggle]",
+  );
+
+  // Update the document theme and the control's accessible label.
+  function updateTheme(theme: "dark" | "light") {
+    document.documentElement.dataset.theme = theme;
+
+    if (!themeToggle) return;
+
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    themeToggle.textContent = `${nextTheme === "light" ? "Light" : "Dark"} mode`;
+    themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+  }
+
+  // Register the click handler when the component is available.
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const currentTheme =
+        document.documentElement.dataset.theme === "light" ? "light" : "dark";
+
+      const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+      // Persist the visitor's preference when browser storage is available.
+      try {
+        localStorage.setItem("nanoblack-theme", nextTheme);
+      } catch {
+        // The theme still works for the current page if storage is unavailable.
+      }
+
+      updateTheme(nextTheme);
+    });
+
+    // Synchronize the button with the theme selected during page loading.
+    updateTheme(
+      document.documentElement.dataset.theme === "light" ? "light" : "dark",
+    );
+  }
+</script>
