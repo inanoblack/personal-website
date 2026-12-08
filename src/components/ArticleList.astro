@@ -1,0 +1,106 @@
+---
+interface Article {
+    id: string;
+    data: {
+        title: string;
+        description: string;
+        publishDate: Date;
+        tags: string[];
+    };
+}
+
+interface Props {
+    articles: Article[];
+}
+
+const { articles } = Astro.props;
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+});
+---
+
+{articles.length > 0 ? (
+    <div class="article-list">
+        {articles.map((article) => (
+            <article class="article-card">
+                <p class="article-date">
+                    {dateFormatter.format(article.data.publishDate)}
+                </p>
+                <h2>
+                    <a
+                        href={`/${Astro.url.pathname.split("/")[1]}/${article.id}/`}
+                    >
+                        {article.data.title}
+                    </a>
+                </h2>
+                <p class="article-description">{article.data.description}</p>
+                {article.data.tags.length > 0 && (
+                    <ul class="article-tags" aria-label="Article tags">
+                        {article.data.tags.map((tag) => (
+                            <li>{tag}</li>
+                        ))}
+                    </ul>
+                )}
+            </article>
+        ))}
+    </div>
+) : (
+    <p class="empty-state">No articles published here yet.</p>
+)}
+
+<style>
+    .article-list {
+        display: grid;
+        gap: var(--space-4);
+    }
+
+    .article-card {
+        padding-bottom: var(--space-4);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .article-date {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+    }
+
+    .article-card h2 {
+        margin-block: var(--space-1);
+        font-size: 1.5rem;
+    }
+
+    .article-card h2 a {
+        text-decoration: none;
+    }
+
+    .article-description {
+        max-width: var(--reading-width);
+        margin-block: var(--space-1);
+        color: var(--color-text-muted);
+    }
+
+    .article-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1);
+        padding: 0;
+        margin-block: var(--space-2) 0;
+        list-style: none;
+    }
+
+    .article-tags li {
+        padding: 0.2rem 0.55rem;
+        border: 1px solid var(--color-border);
+        border-radius: 0.2rem;
+        color: var(--color-text-muted);
+        font-size: 0.75rem;
+    }
+
+    .empty-state {
+        color: var(--color-text-muted);
+    }
+</style>

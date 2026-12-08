@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleList from "../../components/ArticleList.astro";
+
+// Fetch published homelab articles and sort newest first.
+const articles = (
+    await getCollection("homelab", ({ data }) => !data.draft)
+).sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+---
+
+<BaseLayout
+    title="Homelab"
+    description="Homelab projects, infrastructure, hardware and self-hosted services."
+>
+    <section class="section-page">
+        <p class="eyebrow">Technology and infrastructure</p>
+        <h1>Homelab</h1>
+        <p class="section-description">
+            Projects, hardware, networking, Linux and self-hosted services.
+        </p>
+
+        <ArticleList articles={articles} />
+    </section>
+</BaseLayout>
+
+<style>
+    .section-page {
+        max-width: var(--reading-width);
+        margin-inline: auto;
+    }
+
+    .eyebrow {
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        margin-block: var(--space-2);
+        font-size: clamp(2.5rem, 7vw, 4rem);
+    }
+
+    .section-description {
+        margin-bottom: var(--space-5);
+        color: var(--color-text-muted);
+        font-size: 1.1rem;
+    }
+</style>

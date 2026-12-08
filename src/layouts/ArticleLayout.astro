@@ -1,0 +1,135 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+    title: string;
+    description: string;
+    publishDate: Date;
+    updatedDate?: Date;
+    tags: string[];
+    author?: string;
+}
+
+const { title, description, publishDate, updatedDate, tags, author } =
+    Astro.props;
+
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+});
+---
+
+<BaseLayout title={title} description={description}>
+    <article class="article">
+        <a class="back-link" href="javascript:history.back()">
+            ← Back
+        </a>
+
+        <header class="article-header">
+            <p class="article-date">
+                Published {dateFormatter.format(publishDate)}
+            </p>
+
+            <h1>{title}</h1>
+            <p class="article-description">{description}</p>
+
+            {updatedDate && (
+                <p class="updated-date">
+                    Updated {dateFormatter.format(updatedDate)}
+                </p>
+            )}
+
+            {author && <p class="article-author">By {author}</p>}
+
+            {tags.length > 0 && (
+                <ul class="article-tags" aria-label="Article tags">
+                    {tags.map((tag) => (
+                        <li>{tag}</li>
+                    ))}
+                </ul>
+            )}
+        </header>
+
+        <div class="article-content">
+            <slot />
+        </div>
+    </article>
+</BaseLayout>
+
+<style>
+    .article {
+        max-width: var(--reading-width);
+        margin-inline: auto;
+    }
+
+    .back-link {
+        display: inline-block;
+        margin-bottom: var(--space-4);
+        color: var(--color-text-muted);
+        text-decoration: none;
+    }
+
+    .article-header {
+        padding-bottom: var(--space-4);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .article-date,
+    .updated-date,
+    .article-author {
+        color: var(--color-text-muted);
+        font-size: 0.85rem;
+    }
+
+    h1 {
+        margin-block: var(--space-2);
+        font-size: clamp(2.2rem, 6vw, 3.5rem);
+    }
+
+    .article-description {
+        color: var(--color-text-muted);
+        font-size: 1.1rem;
+    }
+
+    .article-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1);
+        padding: 0;
+        list-style: none;
+    }
+
+    .article-tags li {
+        padding: 0.2rem 0.55rem;
+        border: 1px solid var(--color-border);
+        border-radius: 0.2rem;
+        color: var(--color-text-muted);
+        font-size: 0.75rem;
+    }
+
+    .article-content {
+        padding-top: var(--space-4);
+        line-height: 1.8;
+    }
+
+    .article-content :global(h2),
+    .article-content :global(h3) {
+        margin-top: var(--space-5);
+    }
+
+    .article-content :global(img) {
+        height: auto;
+    }
+
+    .article-content :global(pre) {
+        overflow-x: auto;
+        padding: var(--space-2);
+        border: 1px solid var(--color-border);
+        background: var(--color-surface);
+    }
+
+    .article-content :global(code) {
+        font-family: var(--font-mono);
+    }
+</style>

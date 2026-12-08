@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from "astro:content";
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+
+// Generate a static route for every published baking article.
+export async function getStaticPaths() {
+    const articles = await getCollection("baking", ({ data }) => !data.draft);
+
+    return articles.map((article) => ({
+        params: { slug: article.id },
+        props: { article },
+    }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+
+<ArticleLayout
+    title={article.data.title}
+    description={article.data.description}
+    publishDate={article.data.publishDate}
+    updatedDate={article.data.updatedDate}
+    tags={article.data.tags}
+    author={article.data.author}
+>
+    <Content />
+</ArticleLayout>
