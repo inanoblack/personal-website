@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+    title="About"
+    description="About NanoBlack and the journey behind its homelab and baking projects."
+>
+    <article class="about-page">
+        <header class="about-header">
+            <p class="eyebrow">A little about this website</p>
+            <h1>About NanoBlack</h1>
+            <p class="introduction">
+                This is my personal space for documenting two hobbies I've
+                discovered and developed alongside my full-time job: building a
+                homelab and baking.
+            </p>
+        </header>
+
+        <section>
+            <h2>Learning by doing</h2>
+            <p>
+                My homelab started as a way to explore technology beyond my
+                everyday work. It has gradually become a place to experiment
+                with hardware, Linux, networking, self-hosted services and
+                software development.
+            </p>
+            <p>
+                I'm a software engineer, and I want to keep my technical skills
+                sharp and relevant. Building things, troubleshooting problems
+                and experimenting with new technologies give me an opportunity
+                to learn by doing, rather than just reading about how things
+                work.
+            </p>
+            <p>
+                This website documents that journey: the projects I work on, the
+                things I learn, the problems I encounter and the solutions I
+                discover along the way.
+            </p>
+        </section>
+
+        <section>
+            <h2>A different kind of hobby</h2>
+            <p>Baking provides a different kind of satisfaction.</p>
+            <p>
+                What started as an interest in making bread has become a
+                relaxing and rewarding activity. I enjoy experimenting with
+                flour, hydration, fermentation and different techniques,
+                gradually learning what works and why.
+            </p>
+            <p>
+                Unlike the homelab, baking gives me a reason to step away from
+                screens and enjoy working with something tangible.
+            </p>
+        </section>
+
+        <section>
+            <h2>Why this website?</h2>
+            <p>I created NanoBlack to document both journeys.</p>
+            <p>
+                It is not intended to be a collection of expert tutorials or
+                polished success stories. It is a record of learning,
+                experimentation and progress.
+            </p>
+            <p>
+                Some projects will work perfectly. Others will involve mistakes,
+                unexpected problems and lessons learned.
+            </p>
+            <p>
+                The goal is simple: keep learning, keep building and enjoy the
+                process.
+            </p>
+        </section>
+    </article>
+</BaseLayout>
+
+<style>
+    .about-page {
+        max-width: var(--reading-width);
+        margin-inline: auto;
+    }
+
+    .about-header {
+        padding-bottom: var(--space-4);
+        margin-bottom: var(--space-5);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .eyebrow {
+        color: var(--color-text-muted);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    h1 {
+        margin-block: var(--space-2);
+        font-size: clamp(2.5rem, 7vw, 4rem);
+    }
+
+    h2 {
+        margin-top: var(--space-5);
+        font-size: 1.6rem;
+    }
+
+    .introduction {
+        color: var(--color-text-muted);
+        font-size: 1.15rem;
+    }
+
+    section p {
+        line-height: 1.8;
+    }
+</style>

@@ -1,6 +1,7 @@
 ---
 interface Article {
     id: string;
+    collection: "homelab" | "baking";
     data: {
         title: string;
         description: string;
@@ -14,6 +15,7 @@ interface Props {
 }
 
 const { articles } = Astro.props;
+
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
@@ -29,9 +31,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
                     {dateFormatter.format(article.data.publishDate)}
                 </p>
                 <h2>
-                    <a
-                        href={`/${Astro.url.pathname.split("/")[1]}/${article.id}/`}
-                    >
+                    <a href={`/${article.collection}/${article.id}/`}>
                         {article.data.title}
                     </a>
                 </h2>
@@ -43,6 +43,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
                         ))}
                     </ul>
                 )}
+                <p class="article-category">{article.collection}</p>
             </article>
         ))}
     </div>
@@ -57,11 +58,13 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
     }
 
     .article-card {
+        position: relative;
         padding-bottom: var(--space-4);
         border-bottom: 1px solid var(--color-border);
     }
 
-    .article-date {
+    .article-date,
+    .article-category {
         margin: 0;
         color: var(--color-text-muted);
         font-family: var(--font-mono);
@@ -88,7 +91,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
         flex-wrap: wrap;
         gap: var(--space-1);
         padding: 0;
-        margin-block: var(--space-2) 0;
+        margin-block: var(--space-2);
         list-style: none;
     }
 
@@ -98,6 +101,11 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
         border-radius: 0.2rem;
         color: var(--color-text-muted);
         font-size: 0.75rem;
+    }
+
+    .article-category {
+        margin-top: var(--space-2);
+        text-transform: capitalize;
     }
 
     .empty-state {

@@ -1,7 +1,14 @@
 ---
----
+const navigation = [
+  { label: "Home", href: "/" },
+  { label: "Homelab", href: "/homelab/" },
+  { label: "Baking", href: "/baking/" },
+  { label: "About", href: "/about/" },
+];
 
-<!-- Site header and primary navigation. -->
+// Determine which navigation item matches the current page.
+const currentPath = Astro.url.pathname;
+---
 
 <header class="site-header">
   <div class="container header-content">
@@ -10,12 +17,32 @@
     </a>
 
     <nav class="main-navigation" aria-label="Main navigation">
-      <a href="/">Home</a>
-      <a href="/homelab/">Homelab</a>
-      <a href="/baking/">Baking</a>
-      <a href="/about/">About</a>
+      {navigation.map((item) => {
+        const isActive =
+          item.href === "/"
+            ? currentPath === "/"
+            : currentPath.startsWith(item.href);
+
+        return (
+          <a
+            href={item.href}
+            class:list={{ active: isActive }}
+            aria-current={isActive ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
     </nav>
 
     <slot name="controls" />
   </div>
 </header>
+
+<style>
+  .main-navigation a.active {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.45rem;
+  }
+</style>
