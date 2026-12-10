@@ -15,6 +15,9 @@ const {
 } = Astro.props;
 
 const documentTitle = title === "NanoBlack" ? title : `${title} | NanoBlack`;
+
+// Generate the canonical URL using the configured production domain.
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 ---
 
 <!doctype html>
@@ -23,7 +26,24 @@ const documentTitle = title === "NanoBlack" ? title : `${title} | NanoBlack`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Search engine metadata. -->
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph metadata for social sharing. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NanoBlack" />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+
+    <!-- Twitter/X sharing metadata. -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={documentTitle} />
+    <meta name="twitter:description" content={description} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
