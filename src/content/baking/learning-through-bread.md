@@ -8,7 +8,7 @@ tags:
   - baking
   - bread
   - learning
-draft: true
+draft: false
 ---
 
 Baking bread gives me a lot to explore. I'm interested in how flour, hydration,

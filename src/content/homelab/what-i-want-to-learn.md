@@ -7,7 +7,7 @@ coverImageAlt: "A monochrome drawing of a small server connected to three networ
 tags:
   - homelab
   - learning
-draft: true
+draft: false
 ---
 
 My homelab is a place to explore technology by building things and learning

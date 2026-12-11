@@ -7,7 +7,7 @@ coverImageAlt: "A monochrome hand-drawn loaf of bread with three score marks."
 tags:
   - baking
   - bread
-draft: true
+draft: false
 ---
 
 What started as an interest in making bread has become a relaxing and rewarding

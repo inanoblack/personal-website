@@ -7,7 +7,7 @@ coverImageAlt: "A monochrome drawing of a compact server, desk lamp, and blank n
 tags:
   - homelab
   - learning
-draft: true
+draft: false
 ---
 
 I wanted a place to explore technology beyond my everyday work. A homelab gives
