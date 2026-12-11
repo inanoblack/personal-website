@@ -7,11 +7,13 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  noIndex?: boolean;
 }
 
 const {
   title = "NanoBlack",
   description = "Personal notes on technology, homelab and baking.",
+  noIndex = false,
 } = Astro.props;
 
 const documentTitle = title === "NanoBlack" ? title : `${title} | NanoBlack`;
@@ -29,9 +31,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 
     <!-- Search engine metadata. -->
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noIndex ? "noindex, follow" : "index, follow"} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="NanoBlack RSS Feed"
+      href="/rss.xml"
+    />
 
     <!-- Open Graph metadata for social sharing. -->
     <meta property="og:type" content="website" />

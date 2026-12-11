@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you requested could not be found."
+  noIndex={true}
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <p class="eyebrow">404</p>
+    <h1 id="not-found-title">Page not found</h1>
+    <p class="message">
+      That page may have moved or the address may be mistyped. Try one of these
+      pages instead.
+    </p>
+    <nav aria-label="Suggested pages">
+      <a href="/">Home</a>
+      <a href="/homelab/">Homelab</a>
+      <a href="/baking/">Baking</a>
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: var(--reading-width);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    margin-block: var(--space-1);
+    font-size: clamp(2.5rem, 7vw, 4rem);
+  }
+
+  .message {
+    max-width: 38rem;
+    margin: 0 auto var(--space-4);
+    color: var(--color-text-muted);
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>
