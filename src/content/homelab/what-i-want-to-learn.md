@@ -12,6 +12,12 @@ My homelab is a place to explore technology by building things and learning
 from the results. There are several areas I want to understand better as I work
 on projects.
 
+## Self-hosted services
+
+Running self-hosted services is another area I want to explore. My ultimate goal
+is to eventually host all my services in my homelab. I'll document
+what each project is for, how I set it up, and what I learn from maintaining it.
+
 ## Hardware
 
 I want to learn more about the hardware decisions behind a homelab and how
@@ -23,11 +29,6 @@ write down the reasoning and tradeoffs.
 Linux and networking are both part of the learning process. I want to get more
 comfortable with how systems fit together, how they communicate, and how to
 diagnose problems when something doesn't work as expected.
-
-## Self-hosted services
-
-Running self-hosted services is another area I want to explore. I'll document
-what each project is for, how I set it up, and what I learn from maintaining it.
 
 ## Learning in public
 

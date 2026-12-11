@@ -9,7 +9,7 @@ tags:
 draft: true
 ---
 
-Bread baking gives me a lot to explore. I'm interested in how flour, hydration,
+Baking bread gives me a lot to explore. I'm interested in how flour, hydration,
 fermentation, and technique each affect the result, and how they work together.
 
 I want to learn by making things, noticing what happened, and changing one or
