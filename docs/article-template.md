@@ -26,8 +26,6 @@ draft: true
 author: "NanoBlack"
 ---
 
-# Article title
-
 Introduce the project, recipe, or problem this article covers.
 
 ## What I tried
