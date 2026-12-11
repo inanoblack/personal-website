@@ -3,7 +3,7 @@ title: "Learning through bread baking"
 description: "The ingredients and techniques I want to understand as I learn to bake bread."
 publishDate: 2026-12-11
 coverImage: "./learning-through-bread.webp"
-coverImageAlt: "Dough in a mixing bowl with simple icons representing flour, water, fermentation, and folding."
+coverImageAlt: "A monochrome drawing of a mixing bowl of dough beside flour and a water drop."
 tags:
   - baking
   - bread

@@ -3,7 +3,7 @@ title: "Why I started baking bread"
 description: "How an interest in bread became a relaxing way to learn and experiment."
 publishDate: 2026-12-11
 coverImage: "./why-i-started-baking-bread.webp"
-coverImageAlt: "A rustic loaf of bread on a floured counter in warm morning light."
+coverImageAlt: "A monochrome hand-drawn loaf of bread with three score marks."
 tags:
   - baking
   - bread

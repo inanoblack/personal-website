@@ -3,7 +3,7 @@ title: "Why I started a homelab"
 description: "How a homelab became a way to explore technology and keep learning by doing."
 publishDate: 2026-12-11
 coverImage: "./why-i-built-a-homelab.webp"
-coverImageAlt: "A conceptual illustration of a compact home server and notebook under a desk lamp."
+coverImageAlt: "A monochrome drawing of a compact server, desk lamp, and blank notebook."
 tags:
   - homelab
   - learning
