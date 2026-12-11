@@ -2,13 +2,24 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "personal-website",
   "compatibility_date": "2026-12-11",
+  "main": "./src/worker.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   },
   "routes": [
     {
       "pattern": "nanoblack.me",
+      "custom_domain": true
+    },
+    {
+      "pattern": "nanoblack.net",
+      "custom_domain": true
+    },
+    {
+      "pattern": "nanoblack.dev",
       "custom_domain": true
     }
   ]
