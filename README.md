@@ -1,43 +1,46 @@
-# Astro Starter Kit: Minimal
+# NanoBlack
+
+NanoBlack is a personal website for notes on technology, homelab projects, and
+baking. It is built with Astro and generates a static site.
+
+## Develop
+
+Install the dependencies and start Astro from the project root:
 
 ```sh
-npm create astro@latest -- --template minimal
+npm ci
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Build the static site with:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Run the complete build and output checks with:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```sh
+python3 scripts/build_and_verify.py
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+The build is written to `dist/`. The verification script checks the main pages,
+SEO metadata, sitemap, `robots.txt`, RSS feed, published article routes, and the
+custom 404 page.
 
-## 🧞 Commands
+## Content
 
-All commands are run from the root of the project, from a terminal:
+Articles live in two content collections:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- `src/content/homelab/` for homelab and technology articles
+- `src/content/baking/` for baking articles
 
-## 👀 Want to learn more?
+Create a Markdown file in the appropriate directory. Its relative path becomes
+the article URL, so `src/content/homelab/network/router.md` becomes
+`/homelab/network/router/`. See [`docs/article-template.md`](docs/article-template.md)
+for the required frontmatter and a starter outline.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Each article needs a title, description, and publication date. Articles are
+published by default; set `draft: true` while working on a draft. Drafts are
+excluded from the section listings, generated article pages, and RSS feed.
+Published articles are added to the RSS feed automatically.
