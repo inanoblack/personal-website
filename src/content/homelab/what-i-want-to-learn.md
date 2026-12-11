@@ -2,6 +2,8 @@
 title: "What I want to learn in my homelab"
 description: "The areas I want to explore through hands-on homelab projects."
 publishDate: 2026-12-11
+coverImage: "./what-i-want-to-learn.webp"
+coverImageAlt: "A conceptual illustration of a home server connected to hardware, Linux, networking, and services symbols."
 tags:
   - homelab
   - learning

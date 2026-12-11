@@ -23,6 +23,9 @@ updatedDate: 2026-01-01
 tags:
   - example
 draft: true
+# Optional cover image stored beside this article; include alt text with it.
+# coverImage: "./cover.webp"
+# coverImageAlt: "Describe the illustration or photograph."
 author: "NanoBlack"
 ---
 
@@ -47,7 +50,8 @@ Record the result and anything you would change next time.
 | `updatedDate` | No | Set when a published article receives a substantial update. |
 | `tags` | No | A list of descriptive tags; defaults to an empty list. |
 | `draft` | No | Defaults to `false`. Set to `true` to exclude it from production. |
-| `coverImage` | No | Optional image path or URL. |
+| `coverImage` | No | Local image path relative to the article file. |
+| `coverImageAlt` | When `coverImage` is set | Describes the image for assistive technology. |
 | `author` | No | Optional author name. |
 
 ## Publish an article

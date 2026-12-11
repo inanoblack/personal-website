@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "./BaseLayout.astro";
 
 interface Props {
@@ -8,10 +10,20 @@ interface Props {
     updatedDate?: Date;
     tags: string[];
     author?: string;
+    coverImage?: ImageMetadata;
+    coverImageAlt?: string;
 }
 
-const { title, description, publishDate, updatedDate, tags, author } =
-    Astro.props;
+const {
+    title,
+    description,
+    publishDate,
+    updatedDate,
+    tags,
+    author,
+    coverImage,
+    coverImageAlt,
+} = Astro.props;
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
@@ -50,6 +62,16 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
                 </ul>
             )}
         </header>
+
+        {coverImage && (
+            <Image
+                class="article-cover"
+                src={coverImage}
+                alt={coverImageAlt ?? ""}
+                width={1200}
+                height={800}
+            />
+        )}
 
         <div class="article-content">
             <slot />
@@ -111,6 +133,14 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
     .article-content {
         padding-top: var(--space-4);
         line-height: 1.8;
+    }
+
+    .article-cover {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-top: var(--space-4);
+        border: 1px solid var(--color-border);
     }
 
     .article-content :global(h2),

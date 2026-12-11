@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 interface Article {
     id: string;
     collection: "homelab" | "baking";
@@ -7,6 +10,8 @@ interface Article {
         description: string;
         publishDate: Date;
         tags: string[];
+        coverImage?: ImageMetadata;
+        coverImageAlt?: string;
     };
 }
 
@@ -27,6 +32,15 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
     <div class="article-list">
         {articles.map((article) => (
             <article class="article-card">
+                {article.data.coverImage && (
+                    <Image
+                        class="article-cover"
+                        src={article.data.coverImage}
+                        alt={article.data.coverImageAlt ?? ""}
+                        width={720}
+                        height={480}
+                    />
+                )}
                 <p class="article-date">
                     {dateFormatter.format(article.data.publishDate)}
                 </p>
@@ -69,6 +83,14 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
         color: var(--color-text-muted);
         font-family: var(--font-mono);
         font-size: 0.8rem;
+    }
+
+    .article-cover {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: var(--space-3);
+        border: 1px solid var(--color-border);
     }
 
     .article-card h2 {
