@@ -5,9 +5,8 @@
   class="theme-toggle"
   type="button"
   data-theme-toggle
-  aria-label="Switch to light theme"
 >
-  Light mode
+  Lights On
 </button>
 
 <script>
@@ -16,15 +15,13 @@
     "[data-theme-toggle]",
   );
 
-  // Update the document theme and the control's accessible label.
+  // Update the document theme and label the action the control will perform.
   function updateTheme(theme: "dark" | "light") {
     document.documentElement.dataset.theme = theme;
 
     if (!themeToggle) return;
 
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    themeToggle.textContent = `${nextTheme === "light" ? "Light" : "Dark"} mode`;
-    themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} theme`);
+    themeToggle.textContent = theme === "dark" ? "Lights On" : "Lights Off";
   }
 
   // Register the click handler when the component is available.
