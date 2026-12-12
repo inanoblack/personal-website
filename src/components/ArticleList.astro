@@ -17,9 +17,12 @@ interface Article {
 
 interface Props {
     articles: Article[];
+    filterTags?: string[];
 }
 
-const { articles } = Astro.props;
+const { articles, filterTags = [] } = Astro.props;
+const tagValues = [...new Set(filterTags)].sort((a, b) => a.localeCompare(b));
+const basePath = Astro.url.pathname;
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
@@ -29,9 +32,24 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
 ---
 
 {articles.length > 0 ? (
+    <>
+    {tagValues.length > 0 && (
+        <div class="article-filter" data-article-filter>
+            <form method="get" action={basePath}>
+                <label for="article-tag-filter">Filter articles by tag</label>
+                <select id="article-tag-filter" name="tag">
+                    <option value="">All tags</option>
+                    {tagValues.map((tag) => <option value={tag}>{tag}</option>)}
+                </select>
+                <button type="submit">Apply filter</button>
+            </form>
+            <p class="filter-status" role="status" aria-live="polite"></p>
+            <a class="clear-filter" href={basePath} hidden>Clear tag filter</a>
+        </div>
+    )}
     <div class="article-list">
         {articles.map((article) => (
-            <article class="article-card">
+            <article class="article-card" data-tags={JSON.stringify(article.data.tags.map((tag) => tag.toLocaleLowerCase()))}>
                 {article.data.coverImage && (
                     <Image
                         class="article-cover"
@@ -53,7 +71,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
                 {article.data.tags.length > 0 && (
                     <ul class="article-tags" aria-label="Article tags">
                         {article.data.tags.map((tag) => (
-                            <li>{tag}</li>
+                            <li><a href={`/${article.collection}/?tag=${encodeURIComponent(tag)}`}>{tag}</a></li>
                         ))}
                     </ul>
                 )}
@@ -61,6 +79,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
             </article>
         ))}
     </div>
+    </>
 ) : (
     <p class="empty-state">No articles published here yet.</p>
 )}
@@ -124,9 +143,35 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
         padding: 0.2rem 0.55rem;
         border: 1px solid var(--color-border);
         border-radius: 0.2rem;
-        color: var(--color-text-muted);
         font-size: 0.75rem;
     }
+
+    .article-tags a { color: var(--color-text-muted); text-decoration: none; }
+    .article-tags a:hover { color: var(--color-text); text-decoration: underline; }
+
+    .article-filter {
+        margin-block: var(--space-3);
+        padding: var(--space-2);
+        border: 1px solid var(--color-border);
+        background: var(--color-surface);
+    }
+
+    .article-filter form { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); }
+    .article-filter label { font-weight: 600; }
+    .article-filter select, .article-filter button {
+        min-height: 2.5rem;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid var(--color-border);
+        border-radius: 0.2rem;
+        background: var(--color-background);
+        color: var(--color-text);
+        font: inherit;
+    }
+    .article-filter button { cursor: pointer; }
+    .article-filter button:hover { border-color: var(--color-text-muted); }
+    .filter-status { margin: var(--space-1) 0 0; color: var(--color-text-muted); font-size: 0.85rem; }
+    .clear-filter { display: inline-block; margin-top: var(--space-1); }
+    [hidden] { display: none !important; }
 
     .article-category {
         margin-top: var(--space-2);
@@ -137,3 +182,54 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
         color: var(--color-text-muted);
     }
 </style>
+
+<script>
+        const filterRoot = document.querySelector<HTMLElement>("[data-article-filter]");
+        const filterForm = filterRoot?.querySelector<HTMLFormElement>("form");
+        const filterSelect = filterRoot?.querySelector<HTMLSelectElement>("select");
+        const filterStatus = filterRoot?.querySelector<HTMLElement>(".filter-status");
+        const clearFilter = filterRoot?.querySelector<HTMLAnchorElement>(".clear-filter");
+        const cards = [...document.querySelectorAll<HTMLElement>(".article-card[data-tags]")];
+
+        if (filterRoot && filterForm && filterSelect && filterStatus && clearFilter) {
+            const applyFilter = (tag: string) => {
+                const normalizedTag = tag.toLocaleLowerCase();
+                let visibleCount = 0;
+
+                for (const card of cards) {
+                    const tags = JSON.parse(card.dataset.tags ?? "[]") as string[];
+                    const visible = !normalizedTag || tags.includes(normalizedTag);
+                    card.hidden = !visible;
+                    if (visible) visibleCount += 1;
+                }
+
+                filterSelect.value = tag;
+                filterStatus.textContent = normalizedTag
+                    ? `${visibleCount} ${visibleCount === 1 ? "article" : "articles"} tagged “${tag}”.`
+                    : `${visibleCount} published ${visibleCount === 1 ? "article" : "articles"}.`;
+                clearFilter.hidden = !normalizedTag;
+            };
+
+            const setTagInUrl = (tag: string) => {
+                const url = new URL(window.location.href);
+                if (tag) url.searchParams.set("tag", tag);
+                else url.searchParams.delete("tag");
+                window.history.pushState({}, "", url);
+                applyFilter(tag);
+            };
+
+            filterForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+                setTagInUrl(filterSelect.value);
+            });
+            clearFilter.addEventListener("click", (event) => {
+                event.preventDefault();
+                setTagInUrl("");
+            });
+            window.addEventListener("popstate", () => {
+                applyFilter(new URLSearchParams(window.location.search).get("tag") ?? "");
+            });
+
+            applyFilter(new URLSearchParams(window.location.search).get("tag") ?? "");
+        }
+</script>
