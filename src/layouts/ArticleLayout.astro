@@ -12,6 +12,11 @@ interface Props {
     author?: string;
     coverImage?: ImageMetadata;
     coverImageAlt?: string;
+    section: "Homelab" | "Baking";
+    sectionHref: string;
+    previousArticle?: { title: string; href: string };
+    nextArticle?: { title: string; href: string };
+    relatedArticles: { title: string; href: string }[];
 }
 
 const {
@@ -23,6 +28,11 @@ const {
     author,
     coverImage,
     coverImageAlt,
+    section,
+    sectionHref,
+    previousArticle,
+    nextArticle,
+    relatedArticles,
 } = Astro.props;
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", {
@@ -34,9 +44,13 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
 
 <BaseLayout title={title} description={description}>
     <article class="article">
-        <a class="back-link" href="javascript:history.back()">
-            ← Back
-        </a>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href={sectionHref}>{section}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{title}</span>
+        </nav>
 
         <header class="article-header">
             <p class="article-date">
@@ -76,6 +90,36 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
         <div class="article-content">
             <slot />
         </div>
+
+        {(previousArticle || nextArticle || relatedArticles.length > 0) && (
+            <nav class="article-navigation" aria-label="Article navigation">
+                <h2>Continue reading</h2>
+                <div class="adjacent-links">
+                    {previousArticle ? (
+                        <a class="adjacent-link previous-link" href={previousArticle.href}>
+                            <span>← Previous in {section}</span>
+                            <strong>{previousArticle.title}</strong>
+                        </a>
+                    ) : <span aria-hidden="true" />}
+                    {nextArticle && (
+                        <a class="adjacent-link next-link" href={nextArticle.href}>
+                            <span>Next in {section} →</span>
+                            <strong>{nextArticle.title}</strong>
+                        </a>
+                    )}
+                </div>
+                {relatedArticles.length > 0 && (
+                    <section class="related-articles" aria-labelledby="related-heading">
+                        <h3 id="related-heading">Related articles</h3>
+                        <ul>
+                            {relatedArticles.map((related) => (
+                                <li><a href={related.href}>{related.title}</a></li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
+            </nav>
+        )}
     </article>
 </BaseLayout>
 
@@ -85,12 +129,16 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
         margin-inline: auto;
     }
 
-    .back-link {
-        display: inline-block;
+    .breadcrumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
         margin-bottom: var(--space-4);
         color: var(--color-text-muted);
-        text-decoration: none;
+        font-size: 0.85rem;
     }
+
+    .breadcrumbs [aria-current="page"] { color: var(--color-text); }
 
     .article-header {
         padding-bottom: var(--space-4);
@@ -164,5 +212,36 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", {
 
     .article-content :global(code) {
         font-family: var(--font-mono);
+    }
+
+    .article-navigation {
+        margin-top: var(--space-6);
+        padding-top: var(--space-3);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .article-navigation h2 { margin-top: 0; font-size: 1.6rem; }
+    .adjacent-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+    .adjacent-link {
+        display: flex;
+        min-height: 6rem;
+        flex-direction: column;
+        justify-content: center;
+        gap: var(--space-1);
+        padding: var(--space-2);
+        border: 1px solid var(--color-border);
+        background: var(--color-surface);
+        text-decoration: none;
+    }
+    .adjacent-link span { color: var(--color-text-muted); font-family: var(--font-mono); font-size: 0.8rem; }
+    .next-link { text-align: right; }
+    .related-articles { margin-top: var(--space-3); }
+    .related-articles h3 { font-size: 1.15rem; }
+    .related-articles ul { padding-left: 1.25rem; }
+    .related-articles li + li { margin-top: var(--space-1); }
+
+    @media (max-width: 520px) {
+        .adjacent-links { grid-template-columns: 1fr; }
+        .next-link { text-align: left; }
     }
 </style>
