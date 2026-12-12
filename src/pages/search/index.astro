@@ -1,0 +1,189 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const description = "Search published articles about homelab projects and baking.";
+---
+
+<BaseLayout title="Search" description={description}>
+  <section class="search-page" aria-labelledby="page-title">
+    <p class="eyebrow">Archive</p>
+    <h1 id="page-title">Search</h1>
+    <p class="intro">Find articles by title, topic, tag, or text.</p>
+
+    <form role="search" class="search-form" id="search-form">
+      <label for="article-search">Search published articles</label>
+      <div class="search-controls">
+        <input
+          id="article-search"
+          name="q"
+          type="search"
+          placeholder="Try “bread” or “network”"
+          autocomplete="off"
+          aria-describedby="search-help search-status"
+        />
+        <button type="submit">Search</button>
+      </div>
+      <p id="search-help" class="search-help">Results update as you type. Press Enter to search.</p>
+    </form>
+
+    <p id="search-status" class="search-status" role="status" aria-live="polite">
+      Loading published articles…
+    </p>
+    <ol id="search-results" class="search-results" aria-label="Search results"></ol>
+  </section>
+</BaseLayout>
+
+<script>
+  interface SearchArticle {
+    title: string;
+    description: string;
+    tags: string[];
+    section: string;
+    url: string;
+    body: string;
+  }
+
+  const form = document.querySelector<HTMLFormElement>("#search-form");
+  const input = document.querySelector<HTMLInputElement>("#article-search");
+  const status = document.querySelector<HTMLElement>("#search-status");
+  const results = document.querySelector<HTMLOListElement>("#search-results");
+
+  if (form && input && status && results) {
+    let articles: SearchArticle[] = [];
+
+    const normalize = (value: string) =>
+      value
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase();
+
+    const render = () => {
+      const terms = normalize(input.value).trim().split(/\s+/).filter(Boolean);
+      results.replaceChildren();
+
+      if (terms.length === 0) {
+        status.textContent = "Enter a word or phrase to search the article archive.";
+        return;
+      }
+
+      const matches = articles
+        .map((article) => {
+          const title = normalize(article.title);
+          const description = normalize(article.description);
+          const tags = normalize(article.tags.join(" "));
+          const body = normalize(article.body);
+          const score = terms.reduce((total, term) => {
+            if (title.includes(term)) return total + 8;
+            if (tags.includes(term)) return total + 5;
+            if (description.includes(term)) return total + 3;
+            if (body.includes(term)) return total + 1;
+            return total;
+          }, 0);
+          return { article, score };
+        })
+        .filter(({ score }) => score > 0)
+        .sort((a, b) => b.score - a.score || a.article.title.localeCompare(b.article.title));
+
+      status.textContent = matches.length
+        ? `${matches.length} ${matches.length === 1 ? "article" : "articles"} found.`
+        : "No articles found. Try another search.";
+
+      for (const { article } of matches) {
+        const item = document.createElement("li");
+        const heading = document.createElement("h2");
+        const link = document.createElement("a");
+        const summary = document.createElement("p");
+        const section = document.createElement("p");
+
+        link.href = article.url;
+        link.textContent = article.title;
+        heading.append(link);
+        summary.textContent = article.description;
+        section.className = "result-section";
+        section.textContent = article.section;
+        item.append(heading, summary, section);
+        results.append(item);
+      }
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      render();
+    });
+    input.addEventListener("input", render);
+
+    fetch("/search-index.json")
+      .then((response) => {
+        if (!response.ok) throw new Error("Search index could not be loaded");
+        return response.json() as Promise<SearchArticle[]>;
+      })
+      .then((index) => {
+        articles = index;
+        status.textContent = `${articles.length} published articles ready to search.`;
+        render();
+      })
+      .catch(() => {
+        status.textContent = "Search is unavailable right now. Please try again later.";
+      });
+  }
+</script>
+
+<style>
+  .search-page {
+    max-width: var(--reading-width);
+    margin-inline: auto;
+  }
+
+  .eyebrow,
+  .result-section {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .eyebrow { margin: 0; }
+  h1 { margin-block: var(--space-1); }
+  .intro { color: var(--color-text-muted); }
+
+  .search-form {
+    margin-block: var(--space-4);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .search-form label { display: block; margin-bottom: var(--space-1); font-weight: 600; }
+  .search-controls { display: flex; gap: var(--space-1); }
+  .search-controls input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.2rem;
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+  }
+  .search-controls button {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.2rem;
+    background: var(--color-text);
+    color: var(--color-background);
+    font: inherit;
+    cursor: pointer;
+  }
+  .search-help, .search-status { color: var(--color-text-muted); font-size: 0.9rem; }
+  .search-help { margin-bottom: 0; }
+  .search-results { padding: 0; list-style: none; }
+  :global(.search-results li) { padding-block: var(--space-2); border-bottom: 1px solid var(--color-border); }
+  :global(.search-results h2) { margin: 0; font-size: 1.3rem; }
+  :global(.search-results p) { margin-block: var(--space-1); color: var(--color-text-muted); }
+  :global(.search-results .result-section) { margin-bottom: 0; }
+
+  @media (max-width: 480px) {
+    .search-controls { flex-direction: column; }
+    .search-controls button { align-self: flex-start; }
+  }
+</style>
