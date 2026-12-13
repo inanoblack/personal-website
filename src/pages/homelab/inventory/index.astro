@@ -19,6 +19,8 @@ const inventoryRows = homelabMachines.map((machine) => ({
     [
       { label: "Motherboard", kind: "text", value: machine.motherboard },
       { label: "Graphics", kind: "text", value: machine.graphics },
+      { label: "Networking", kind: "list", value: machine.networking },
+      { label: "Ports and expansion", kind: "list", value: machine.interfaces },
       { label: "Operating system", kind: "text", value: machine.operatingSystem },
       { label: "Storage", kind: "storage", value: machine.storage },
       { label: "Hosted services", kind: "list", value: machine.services },

@@ -16,6 +16,8 @@ export interface HomelabMachine {
   operatingSystem: string;
   storage: StorageDevice[];
   services: string[];
+  networking?: string[];
+  interfaces?: string[];
 }
 
 // Values are based on each device's information dump. Bracketed values are
@@ -134,5 +136,32 @@ export const homelabMachines: HomelabMachine[] = [
       "Caddy",
       "Docker",
     ],
-  }
+  },
+  {
+    name: "PIHOLE",
+    type: "Single-board computer",
+    role: "[Confirm role or purpose]",
+    status: "[Add status]",
+    processor: "Broadcom BCM2837 64-bit quad-core CPU (ARM Cortex-A53) @ 1.2 GHz",
+    memory: "1 GB LPDDR2 SDRAM",
+    motherboard: "Raspberry Pi 3 Model B",
+    graphics: "Broadcom VideoCore IV",
+    operatingSystem: "",
+    storage: [],
+    services: ["[Confirm hosted services, including Pi-hole if applicable]"],
+    networking: [
+      "2.4 GHz 802.11b/g/n Wi-Fi",
+      "10/100 Mbps Ethernet",
+      "Bluetooth 4.1 and Bluetooth Low Energy",
+    ],
+    interfaces: [
+      "4 × USB 2.0 ports",
+      "40-pin GPIO header",
+      "Full-size HDMI",
+      "CSI camera port",
+      "DSI display port",
+      "MicroSD card slot",
+      "Micro-USB power",
+    ],
+  },
 ];
