@@ -21,11 +21,6 @@ const tags = [...new Set(articles.flatMap((article) => article.data.tags))];
             Projects, hardware, networking, Linux and self-hosted services.
         </p>
 
-        <p class="inventory-link">
-            <a href="/homelab/inventory/">View the homelab inventory <span aria-hidden="true">→</span></a>
-            <a href="/homelab/infrastructure/">View the service placement map <span aria-hidden="true">→</span></a>
-        </p>
-
         <ArticleList articles={articles} filterTags={tags} />
     </section>
 </BaseLayout>
@@ -54,6 +49,4 @@ const tags = [...new Set(articles.flatMap((article) => article.data.tags))];
         font-size: 1.1rem;
     }
 
-    .inventory-link { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: calc(-1 * var(--space-4)); margin-bottom: var(--space-4); }
-    .inventory-link a { font-weight: 600; }
 </style>

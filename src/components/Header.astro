@@ -24,6 +24,38 @@ const currentPath = Astro.url.pathname;
             ? currentPath === "/"
             : currentPath.startsWith(item.href);
 
+        if (item.label === "Homelab") {
+          const homelabLinks = [
+            { label: "Homelab", href: "/homelab/" },
+            { label: "Inventory", href: "/homelab/inventory/" },
+            { label: "Service placement map", href: "/homelab/infrastructure/" },
+          ];
+
+          return (
+            <details
+              class:list={{
+                "homelab-navigation-item": true,
+                "homelab-submenu": true,
+                active: isActive,
+              }}
+            >
+              <summary class="homelab-menu-trigger">{item.label}</summary>
+              <ul>
+                {homelabLinks.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      aria-current={currentPath === link.href ? "page" : undefined}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        }
+
         return (
           <a
             href={item.href}
@@ -46,4 +78,74 @@ const currentPath = Astro.url.pathname;
     text-decoration: underline;
     text-underline-offset: 0.45rem;
   }
+
+  .homelab-navigation-item {
+    position: relative;
+  }
+
+  .homelab-menu-trigger {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.3rem;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    list-style: none;
+  }
+
+  .homelab-menu-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .homelab-submenu.active > .homelab-menu-trigger,
+  .homelab-submenu[open] > .homelab-menu-trigger,
+  .homelab-menu-trigger:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .homelab-submenu ul {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    min-width: 13rem;
+    padding: 0.35rem;
+    margin: 0;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 20%);
+    list-style: none;
+  }
+
+  .homelab-submenu li a {
+    display: block;
+    padding: 0.45rem 0.65rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .homelab-submenu li a:hover,
+  .homelab-submenu li a[aria-current="page"] {
+    color: var(--color-text);
+    background: var(--color-background);
+  }
 </style>
+
+<script>
+  document.querySelectorAll(".homelab-navigation-item").forEach((item) => {
+    const submenu = item.matches("details.homelab-submenu")
+      ? item
+      : item.querySelector("details.homelab-submenu");
+    if (!(submenu instanceof HTMLDetailsElement)) return;
+
+    item.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") submenu.open = true;
+    });
+
+    item.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") submenu.open = false;
+    });
+  });
+</script>

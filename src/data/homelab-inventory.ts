@@ -105,7 +105,11 @@ export const homelabMachines: HomelabMachine[] = [
       { model: "Seagate IronWolf", capacity: "4 TB", type: "HDD" },
       { model: "Seagate IronWolf", capacity: "4 TB", type: "HDD" },
     ],
-    services: [],
+    services: [
+      "RAIDZ2",
+      "SMB Filesharing",
+      "ZFS Snapshots",
+    ],
   },
   {
     name: "ELODIE",
@@ -168,6 +172,30 @@ export const homelabMachines: HomelabMachine[] = [
       "DSI display port",
       "MicroSD card slot",
       "Micro-USB power",
+    ],
+  },
+  {
+    name: "Synology DS220j",
+    type: "2-bay NAS",
+    role: "Backup/Archive",
+    status: "Operational",
+    processor: "Realtek RTD1296 (4-core, 1.4 GHz)",
+    memory: "512 MB DDR4 non-ECC",
+    motherboard: "",
+    graphics: "",
+    operatingSystem: "Synology DiskStation Manager (DSM)",
+    storage: [
+      { model: "Seagate IronWolf", capacity: "2 TB", type: "HDD" },
+      { model: "Seagate IronWolf", capacity: "2 TB", type: "HDD" },
+    ],
+    services: [
+      "RAID 1",
+      "Photos"
+    ],
+    networking: ["1 × Gigabit Ethernet (RJ-45)"],
+    interfaces: [
+      "2 × USB 3.2 Gen 1 ports",
+      "2 × SATA drive bays for 3.5-inch HDDs or 2.5-inch HDDs/SSDs",
     ],
   },
 ];
