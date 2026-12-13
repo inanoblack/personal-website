@@ -117,7 +117,7 @@ export const homelabMachines: HomelabMachine[] = [
     role: "Application Server",
     status: "Planned",
     processor: "Intel Core Ultra 5 245K (6 cores / 12 threads)",
-    memory: "2 x 32 GB",
+    memory: "2 × 32 GB",
     motherboard: "Gigabyte B860M DS3H WIFI6E",
     graphics: "Integrated Intel UHD Graphics",
     operatingSystem: "",
