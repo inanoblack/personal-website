@@ -7,6 +7,18 @@ const navigation = [
   { label: "About", href: "/about/" },
 ];
 
+const navigationSubmenus: Record<string, { label: string; href: string }[]> = {
+  Homelab: [
+    { label: "Homelab", href: "/homelab/" },
+    { label: "Inventory", href: "/homelab/inventory/" },
+    { label: "Service placement map", href: "/homelab/infrastructure/" },
+  ],
+  Baking: [
+    { label: "Baking", href: "/baking/" },
+    { label: "Recipe calculator", href: "/baking/calculator/" },
+  ],
+};
+
 // Determine which navigation item matches the current page.
 const currentPath = Astro.url.pathname;
 ---
@@ -24,24 +36,19 @@ const currentPath = Astro.url.pathname;
             ? currentPath === "/"
             : currentPath.startsWith(item.href);
 
-        if (item.label === "Homelab") {
-          const homelabLinks = [
-            { label: "Homelab", href: "/homelab/" },
-            { label: "Inventory", href: "/homelab/inventory/" },
-            { label: "Service placement map", href: "/homelab/infrastructure/" },
-          ];
-
+        const submenuLinks = navigationSubmenus[item.label];
+        if (submenuLinks) {
           return (
             <details
               class:list={{
-                "homelab-navigation-item": true,
-                "homelab-submenu": true,
+                "section-navigation-item": true,
+                "section-submenu": true,
                 active: isActive,
               }}
             >
-              <summary class="homelab-menu-trigger">{item.label}</summary>
+              <summary class="section-menu-trigger">{item.label}</summary>
               <ul>
-                {homelabLinks.map((link) => (
+                {submenuLinks.map((link) => (
                   <li>
                     <a
                       href={link.href}
@@ -79,11 +86,11 @@ const currentPath = Astro.url.pathname;
     text-underline-offset: 0.45rem;
   }
 
-  .homelab-navigation-item {
+  .section-navigation-item {
     position: relative;
   }
 
-  .homelab-menu-trigger {
+  .section-menu-trigger {
     padding: 0.3rem 0.65rem;
     border: 1px solid var(--color-border);
     border-radius: 0.3rem;
@@ -93,19 +100,19 @@ const currentPath = Astro.url.pathname;
     list-style: none;
   }
 
-  .homelab-menu-trigger::-webkit-details-marker {
+  .section-menu-trigger::-webkit-details-marker {
     display: none;
   }
 
-  .homelab-submenu.active > .homelab-menu-trigger,
-  .homelab-submenu[open] > .homelab-menu-trigger,
-  .homelab-menu-trigger:hover {
+  .section-submenu.active > .section-menu-trigger,
+  .section-submenu[open] > .section-menu-trigger,
+  .section-menu-trigger:hover {
     border-color: var(--color-accent);
     background: var(--color-surface);
     color: var(--color-text);
   }
 
-  .homelab-submenu ul {
+  .section-submenu ul {
     position: absolute;
     top: 100%;
     left: 0;
@@ -119,25 +126,25 @@ const currentPath = Astro.url.pathname;
     list-style: none;
   }
 
-  .homelab-submenu li a {
+  .section-submenu li a {
     display: block;
     padding: 0.45rem 0.65rem;
     color: var(--color-text-muted);
     white-space: nowrap;
   }
 
-  .homelab-submenu li a:hover,
-  .homelab-submenu li a[aria-current="page"] {
+  .section-submenu li a:hover,
+  .section-submenu li a[aria-current="page"] {
     color: var(--color-text);
     background: var(--color-background);
   }
 </style>
 
 <script>
-  document.querySelectorAll(".homelab-navigation-item").forEach((item) => {
-    const submenu = item.matches("details.homelab-submenu")
+  document.querySelectorAll(".section-navigation-item").forEach((item) => {
+    const submenu = item.matches("details.section-submenu")
       ? item
-      : item.querySelector("details.homelab-submenu");
+      : item.querySelector("details.section-submenu");
     if (!(submenu instanceof HTMLDetailsElement)) return;
 
     item.addEventListener("pointerenter", (event) => {
