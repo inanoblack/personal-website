@@ -7,16 +7,26 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  socialImage?: string;
+  socialImageAlt?: string;
+  socialImageType?: string;
   noIndex?: boolean;
 }
 
 const {
   title = "NanoBlack",
   description = "Personal notes on technology, homelab and baking.",
+  socialImage,
+  socialImageAlt = "NanoBlack — Hardware, software and dough.",
+  socialImageType = "image/png",
   noIndex = false,
 } = Astro.props;
 
 const documentTitle = title === "NanoBlack" ? title : `${title} | NanoBlack`;
+const socialImageURL = new URL(
+  socialImage ?? "/social-card.png",
+  Astro.site ?? Astro.url,
+).href;
 
 // Generate the canonical URL using the configured production domain.
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
@@ -47,11 +57,19 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
     <meta property="og:title" content={documentTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:secure_url" content={socialImageURL} />
+    <meta property="og:image:type" content={socialImageType} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
 
     <!-- Twitter/X sharing metadata. -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={documentTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
