@@ -4,6 +4,39 @@ description: "A slow-fermented spelt boule with mixed seeds, an overnight cold p
 publishDate: 2026-12-13
 coverImage: "./spelt-boule1.png"
 coverImageAlt: "A freshly baked spelt boule with a golden crust."
+photoGallery:
+  - image: "./boule-20261214-163703.jpg"
+    alt: "Spelt dough topped with oat flakes in a cloth-lined banneton."
+    caption: "The shaped dough resting in its cloth-lined banneton."
+    order: 1
+  - image: "./boule-20261214-163809.jpg"
+    alt: "Shaped spelt dough dusted with flour and seeds on parchment."
+    caption: "The shaped boule ready to go into the Dutch oven."
+    order: 2
+  - image: "./boule-20261214-163941.jpg"
+    alt: "Spelt dough on parchment inside a Dutch oven."
+    caption: "The dough transferred to the Dutch oven for baking."
+    order: 3
+  - image: "./boule-20261214-170143.jpg"
+    alt: "The Dutch oven with the boule baking inside the oven."
+    caption: "The boule after 20 minutes baking in the oven."
+    order: 4
+  - image: "./boule-20261214-172354.jpg"
+    alt: "Freshly baked boule in an open Dutch oven."
+    caption: "The boule just after baking."
+    order: 5
+  - image: "./boule-20261214-172512.jpg"
+    alt: "Golden spelt boule cooling after baking."
+    caption: "The finished boule cooling before slicing."
+    order: 6
+  - image: "./boule-20261214-181252.jpg"
+    alt: "The baked boule cut open on a cooling rack, showing its crumb."
+    caption: "A look at the crumb after the boule cooled."
+    order: 7
+  - image: "./boule-20261214-181726.jpg"
+    alt: "Sliced boule served on a plate beside a cappuccino."
+    caption: "A slice of boule served with a cappuccino."
+    order: 8
 tags:
   - baking
   - bread

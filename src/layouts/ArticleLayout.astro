@@ -12,6 +12,12 @@ interface Props {
     author?: string;
     coverImage?: ImageMetadata;
     coverImageAlt?: string;
+    photoGallery?: {
+        image: ImageMetadata;
+        alt: string;
+        caption: string;
+        order: number;
+    }[];
     section: "Homelab" | "Baking";
     sectionHref: string;
     previousArticle?: { title: string; href: string };
@@ -28,6 +34,7 @@ const {
     author,
     coverImage,
     coverImageAlt,
+    photoGallery = [],
     section,
     sectionHref,
     previousArticle,
@@ -50,6 +57,20 @@ const socialImage = coverImage
           format: "jpeg",
       })
     : undefined;
+
+const orderedPhotoGallery = await Promise.all(
+    [...photoGallery]
+        .sort((a, b) => a.order - b.order)
+        .map(async (photo) => ({
+            ...photo,
+            fullSizeImage: await getImage({
+                src: photo.image,
+                width: photo.image.width,
+                height: photo.image.height,
+                format: "webp",
+            }),
+        })),
+);
 ---
 
 <BaseLayout
@@ -110,6 +131,53 @@ const socialImage = coverImage
             <slot />
         </div>
 
+        {orderedPhotoGallery.length > 0 && (
+            <section class="article-gallery" aria-labelledby="gallery-heading">
+                <h2 id="gallery-heading">Baking photos</h2>
+                <div
+                    class="gallery-track"
+                    role="region"
+                    aria-label="Baking photos. Scroll horizontally to view each photo."
+                    tabindex="0"
+                >
+                    {orderedPhotoGallery.map((photo) => (
+                        <figure class="gallery-item">
+                            <a
+                                class="gallery-image-link"
+                                href={photo.fullSizeImage.src}
+                                data-gallery-image
+                                data-full-src={photo.fullSizeImage.src}
+                                data-alt={photo.alt}
+                                data-caption={photo.caption}
+                                aria-label={`View full-size photo: ${photo.caption}`}
+                            >
+                                <Image
+                                    src={photo.image}
+                                    alt={photo.alt}
+                                    width={720}
+                                    height={540}
+                                    loading="lazy"
+                                />
+                            </a>
+                            <figcaption>{photo.caption}</figcaption>
+                        </figure>
+                    ))}
+                </div>
+                <dialog class="photo-viewer" aria-labelledby="photo-viewer-caption">
+                    <div class="photo-viewer-toolbar">
+                        <p class="photo-viewer-count" aria-live="polite"></p>
+                        <button class="photo-viewer-close" type="button" aria-label="Close photo viewer">Close</button>
+                    </div>
+                    <div class="photo-viewer-stage">
+                        <button class="photo-viewer-prev" type="button" aria-label="View previous photo">←<span>Previous</span></button>
+                        <img class="photo-viewer-image" alt="" />
+                        <button class="photo-viewer-next" type="button" aria-label="View next photo">→<span>Next</span></button>
+                    </div>
+                    <p class="photo-viewer-caption" id="photo-viewer-caption"></p>
+                </dialog>
+            </section>
+        )}
+
         {(previousArticle || nextArticle || relatedArticles.length > 0) && (
             <nav class="article-navigation" aria-label="Article navigation">
                 <h2>Continue reading</h2>
@@ -141,6 +209,61 @@ const socialImage = coverImage
         )}
     </article>
 </BaseLayout>
+
+<script>
+    const galleryImages = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>("[data-gallery-image]"),
+    );
+    const viewer = document.querySelector<HTMLDialogElement>(".photo-viewer");
+
+    if (galleryImages.length > 0 && viewer) {
+        const image = viewer.querySelector<HTMLImageElement>(".photo-viewer-image")!;
+        const caption = viewer.querySelector<HTMLParagraphElement>(".photo-viewer-caption")!;
+        const count = viewer.querySelector<HTMLParagraphElement>(".photo-viewer-count")!;
+        const previous = viewer.querySelector<HTMLButtonElement>(".photo-viewer-prev")!;
+        const next = viewer.querySelector<HTMLButtonElement>(".photo-viewer-next")!;
+        const close = viewer.querySelector<HTMLButtonElement>(".photo-viewer-close")!;
+        let currentIndex = 0;
+
+        const showPhoto = (index: number) => {
+            currentIndex = (index + galleryImages.length) % galleryImages.length;
+            const photo = galleryImages[currentIndex];
+            image.src = photo.dataset.fullSrc!;
+            image.alt = photo.dataset.alt ?? "";
+            caption.textContent = photo.dataset.caption ?? "";
+            count.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+            previous.disabled = galleryImages.length < 2;
+            next.disabled = galleryImages.length < 2;
+        };
+
+        galleryImages.forEach((photo, index) => {
+            photo.addEventListener("click", (event) => {
+                event.preventDefault();
+                showPhoto(index);
+                viewer.showModal();
+                close.focus();
+            });
+        });
+
+        previous.addEventListener("click", () => showPhoto(currentIndex - 1));
+        next.addEventListener("click", () => showPhoto(currentIndex + 1));
+        close.addEventListener("click", () => viewer.close());
+
+        viewer.addEventListener("click", (event) => {
+            if (event.target === viewer) viewer.close();
+        });
+
+        viewer.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowLeft" && galleryImages.length > 1) {
+                event.preventDefault();
+                showPhoto(currentIndex - 1);
+            } else if (event.key === "ArrowRight" && galleryImages.length > 1) {
+                event.preventDefault();
+                showPhoto(currentIndex + 1);
+            }
+        });
+    }
+</script>
 
 <style>
     .article {
@@ -244,6 +367,97 @@ const socialImage = coverImage
 
     .article-content :global(code) {
         font-family: var(--font-mono);
+    }
+
+    .article-gallery {
+        margin-top: var(--space-5);
+    }
+
+    .article-gallery h2 {
+        margin-bottom: var(--space-2);
+        font-size: 1.6rem;
+    }
+
+    .gallery-track {
+        display: flex;
+        gap: var(--space-2);
+        overflow-x: auto;
+        padding-bottom: var(--space-2);
+        overscroll-behavior-inline: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-color: var(--color-border) transparent;
+    }
+
+    .gallery-track:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+    }
+
+    .gallery-item {
+        flex: 0 0 min(82vw, 25rem);
+        margin: 0;
+        scroll-snap-align: start;
+    }
+
+    .gallery-item :global(img) {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 0.25rem;
+        object-fit: cover;
+    }
+
+    .gallery-image-link {
+        display: block;
+        border-radius: 0.25rem;
+        cursor: zoom-in;
+    }
+
+    .gallery-image-link:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+    }
+
+    .gallery-item figcaption {
+        padding-top: var(--space-1);
+        color: var(--color-text-muted);
+        font-size: 0.9rem;
+    }
+
+    .photo-viewer {
+        width: min(96vw, 90rem);
+        max-width: none;
+        max-height: 96dvh;
+        padding: clamp(0.75rem, 2vw, 1.5rem);
+        border: 1px solid var(--color-border);
+        border-radius: 0.35rem;
+        color: var(--color-text);
+        background: var(--color-background);
+    }
+
+    .photo-viewer::backdrop { background: rgb(0 0 0 / 88%); }
+    .photo-viewer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .photo-viewer-count { margin: 0; color: var(--color-text-muted); font-family: var(--font-mono); font-size: 0.85rem; }
+    .photo-viewer-close,
+    .photo-viewer-stage button {
+        border: 1px solid var(--color-border);
+        border-radius: 0.25rem;
+        padding: 0.55rem 0.8rem;
+        color: var(--color-text);
+        background: var(--color-surface);
+        cursor: pointer;
+    }
+    .photo-viewer-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(0.4rem, 2vw, 1.5rem); margin-top: 0.75rem; }
+    .photo-viewer-stage img { display: block; max-width: 100%; max-height: 78dvh; width: auto; height: auto; margin: auto; object-fit: contain; }
+    .photo-viewer-stage button { display: flex; align-items: center; gap: 0.4rem; font-size: 1.25rem; }
+    .photo-viewer-stage button span { font-size: 0.8rem; }
+    .photo-viewer-caption { margin: 0.75rem 0 0; color: var(--color-text-muted); text-align: center; }
+    .photo-viewer button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+    @media (max-width: 520px) {
+        .photo-viewer-stage { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.25rem; }
+        .photo-viewer-stage button { padding: 0.45rem; }
+        .photo-viewer-stage button span { display: none; }
     }
 
     .article-navigation {
