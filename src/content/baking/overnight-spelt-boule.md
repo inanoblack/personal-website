@@ -21,22 +21,18 @@ photoGallery:
     alt: "The Dutch oven with the boule baking inside the oven."
     caption: "The boule after 20 minutes baking in the oven."
     order: 4
-  - image: "./boule-20261214-172354.jpg"
-    alt: "Freshly baked boule in an open Dutch oven."
-    caption: "The boule just after baking."
-    order: 5
   - image: "./boule-20261214-172512.jpg"
     alt: "Golden spelt boule cooling after baking."
     caption: "The finished boule cooling before slicing."
-    order: 6
+    order: 5
   - image: "./boule-20261214-181252.jpg"
     alt: "The baked boule cut open on a cooling rack, showing its crumb."
     caption: "A look at the crumb after the boule cooled."
-    order: 7
+    order: 6
   - image: "./boule-20261214-181726.jpg"
     alt: "Sliced boule served on a plate beside a cappuccino."
     caption: "A slice of boule served with a cappuccino."
-    order: 8
+    order: 7
 tags:
   - baking
   - bread
